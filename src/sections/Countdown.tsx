@@ -10,7 +10,7 @@ import { StarField } from "@/components/magical/StarField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { useCountdown } from "@/hooks/useCountdown";
-import { countdownTargetLabel, countdownTargetMs } from "@/lib/wedding";
+import { afterWeddingMs, countdownTargetLabel, countdownTargetMs } from "@/lib/wedding";
 
 /** Animated digits: each changing digit slides up out of the ink. */
 function Digits({ value, pad = 2 }: { value: number; pad?: number }) {
@@ -39,7 +39,8 @@ function Digits({ value, pad = 2 }: { value: number; pad?: number }) {
 }
 
 /** Where the family clock's hands point, as the day draws near. */
-function placesFor(daysLeft: number | null, done: boolean): [Place, Place] {
+function placesFor(daysLeft: number | null, done: boolean, afterWedding: boolean): [Place, Place] {
+  if (afterWedding) return ["Forever", "Forever"];
   if (done) return ["Walima", "Walima"];
   if (daysLeft === null || daysLeft > 7) return ["Counting days", "Dreaming"];
   if (daysLeft >= 1) return ["Making duas", "Getting ready"];
@@ -57,6 +58,9 @@ export function Countdown() {
   const left = useCountdown(countdownTargetMs);
   const { countdown } = wedding;
   const done = left !== null && left.total <= 0;
+  // Ticks only until midnight after the Walima, so it costs nothing once the clock reads "Forever".
+  const sinceWedding = useCountdown(afterWeddingMs);
+  const afterWedding = sinceWedding !== null && sinceWedding.total <= 0;
 
   // Announce at most once a minute for screen readers (not every second).
   const srSummary = left && !done ? `${left.days} days, ${left.hours} hours and ${left.minutes} minutes until the ${wedding.occasion}.` : "";
@@ -75,7 +79,7 @@ export function Countdown() {
           <div className="relative h-[min(74vw,17.5rem)] w-[min(74vw,17.5rem)] drop-shadow-[0_0_40px_rgba(197,164,106,0.3)]">
             <FamilyClock
               hands={(() => {
-                const [groom, bride] = placesFor(left?.days ?? null, done);
+                const [groom, bride] = placesFor(left?.days ?? null, done, afterWedding);
                 return [
                   { name: wedding.couple.groom.firstName, place: groom },
                   { name: wedding.couple.bride.firstName, place: bride },

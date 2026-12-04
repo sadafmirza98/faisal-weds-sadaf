@@ -25,7 +25,7 @@ export function rsvpWhatsappMessage(v: RsvpSubmission) {
   ];
   if (v.attending === "yes") {
     lines.push(`Guests: ${v.attendees} (including me)`);
-    if (v.dietary) lines.push(`Dietary: ${v.dietary}`);
+    if (v.dietary) lines.push(`Food preference: ${v.dietary}`);
   }
   if (v.message) lines.push("", `Message: ${v.message}`);
   return lines.join("\n");

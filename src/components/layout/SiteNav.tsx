@@ -54,64 +54,92 @@ export function SiteNav() {
   };
 
   return (
-    <motion.header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-500",
-        scrolled ? "bg-midnight/75 shadow-[0_1px_0_rgb(197_164_106/0.25)] backdrop-blur-md" : "bg-transparent",
-      )}
-      initial={{ y: -80, opacity: 0 }}
-      animate={opened ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
-      transition={{ duration: 0.9, delay: opened ? 0.6 : 0, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        {/* The seal takes you back to the top (it used to reopen the letter, which hid the whole site). */}
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
-          className="flex items-center gap-2.5"
-          aria-label="Back to the top"
+    <>
+      <motion.header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,backdrop-filter] duration-500",
+          scrolled
+            ? "bg-midnight/75 shadow-[0_1px_0_rgb(197_164_106/0.25)] backdrop-blur-md"
+            : "bg-transparent",
+        )}
+        initial={{ y: -80, opacity: 0 }}
+        animate={opened ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+        transition={{
+          duration: 0.9,
+          delay: opened ? 0.6 : 0,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <nav
+          aria-label="Main"
+          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
         >
-          <WaxSeal size={34} />
-          <span className="hidden font-cinzel text-sm tracking-[0.25em] text-gold-light sm:inline">
-            {wedding.couple.monogram[0]} <span className="font-script text-lg tracking-normal text-candle">&amp;</span> {wedding.couple.monogram[1]}
-          </span>
-        </button>
-        <ul className="hidden items-center gap-1 lg:flex">
-          {wedding.nav.map((n) => (
-            <li key={n.id}>
-              <a
-                href={`#${n.id}`}
-                onClick={go(n.id)}
-                aria-current={active === n.id ? "true" : undefined}
-                className={cn(
-                  "relative px-3 py-2 font-cinzel text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors",
-                  active === n.id ? "text-gold-light" : "text-parchment/70 hover:text-parchment",
-                )}
-              >
-                {n.label}
-                {active === n.id && (
-                  <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-px bg-gold-light shadow-[0_0_8px_#e8c98b]" />
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-2">
-          <SoundToggle />
+          {/* The seal takes you back to the top (it used to reopen the letter, which hid the whole site). */}
           <button
-            ref={menuButton}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() =>
+              window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+            }
+            className="flex items-center gap-2.5"
+            aria-label="Back to the top"
           >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            <WaxSeal size={34} />
+            <span className="hidden font-cinzel text-sm tracking-[0.25em] text-gold-light sm:inline">
+              {wedding.couple.monogram[0]}{" "}
+              <span className="font-script text-lg tracking-normal text-candle">
+                &amp;
+              </span>{" "}
+              {wedding.couple.monogram[1]}
+            </span>
           </button>
-        </div>
-      </nav>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {wedding.nav.map((n) => (
+              <li key={n.id}>
+                <a
+                  href={`#${n.id}`}
+                  onClick={go(n.id)}
+                  aria-current={active === n.id ? "true" : undefined}
+                  className={cn(
+                    "relative px-3 py-2 font-cinzel text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors",
+                    active === n.id
+                      ? "text-gold-light"
+                      : "text-parchment/70 hover:text-parchment",
+                  )}
+                >
+                  {n.label}
+                  {active === n.id && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-3 -bottom-0.5 h-px bg-gold-light shadow-[0_0_8px_#e8c98b]"
+                    />
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-2">
+            <SoundToggle />
+            <button
+              ref={menuButton}
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 text-gold-light lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? (
+                <X className="h-5 w-5" aria-hidden />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden />
+              )}
+            </button>
+          </div>
+        </nav>
+      </motion.header>
 
+      {/* Outside the header on purpose: once scrolled, the header's backdrop blur makes it the
+          containing block for fixed children, which squashed this panel to 0px tall. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -124,7 +152,15 @@ export function SiteNav() {
           >
             <ul className="flex flex-col items-center gap-2 px-6 py-10">
               {wedding.nav.map((n, i) => (
-                <motion.li key={n.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.1 + i * 0.05 } }}>
+                <motion.li
+                  key={n.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: { delay: 0.1 + i * 0.05 },
+                  }}
+                >
                   <a
                     ref={i === 0 ? firstLink : undefined}
                     href={`#${n.id}`}
@@ -140,10 +176,12 @@ export function SiteNav() {
                 </motion.li>
               ))}
             </ul>
-            <p className="px-6 pb-10 text-center font-fell text-parchment/60 italic">“{wedding.hero.tagline}”</p>
+            <p className="px-6 pb-10 text-center font-fell text-parchment/60 italic">
+              “{wedding.hero.tagline}”
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   );
 }

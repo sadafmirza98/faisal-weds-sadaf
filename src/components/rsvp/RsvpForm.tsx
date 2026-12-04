@@ -176,8 +176,8 @@ export function RsvpForm() {
             {session && (
               <p className="mt-4 font-serif text-ink-soft italic">
                 {session.values.attending === "yes"
-                  ? `${session.values.name} — joyfully attending, party of ${session.values.attendees}.`
-                  : `${session.values.name} — sadly unable to attend. You will be missed.`}
+                  ? `Your reply: ${session.values.name} — joyfully attending, party of ${session.values.attendees}.`
+                  : `Your reply: ${session.values.name} — sadly unable to attend.`}
               </p>
             )}
             {session && (
@@ -290,7 +290,7 @@ export function RsvpForm() {
                         )}
                       />
                     </Field>
-                    <Field id={ids.dietary} label="Dietary preferences">
+                    <Field id={ids.dietary} label="Food preference">
                       <select id={ids.dietary} className={cn(inkInput, "cursor-pointer")} {...register("dietary")}>
                         {rsvp.dietaryOptions.map((o) => (
                           <option key={o} value={o} className="bg-parchment">

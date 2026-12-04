@@ -197,7 +197,7 @@ export const wedding: WeddingConfig = {
     title: "Reply by owl",
     intro: "Kindly let us know whether you will join us for the Walima.",
     submitLabel: "Send my owl",
-    successMessage: "Your response has been received. Thank you for being part of our magical celebration.",
+    successMessage: "Almost there! Your reply hasn’t reached us yet — tap the button below to send it to us on WhatsApp.",
     enabled: true,
     deadline: null, // ✎ optional, e.g. "2026-12-10T23:59" — the form closes after this moment
     maxAttendees: 6, // ✎ guests per reply, including the guest

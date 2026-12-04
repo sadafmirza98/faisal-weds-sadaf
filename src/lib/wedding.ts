@@ -51,6 +51,13 @@ export const eventTimeWords = (() => {
  */
 export const countdownTargetMs = zonedTimeToUtc(eventStart, timeZone).getTime();
 
+/** Midnight at the end of the Walima day (local time): from here the family clock reads "Forever". */
+export const afterWeddingMs = (() => {
+  const next = new Date(`${event.date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return zonedTimeToUtc(next.toISOString().slice(0, 10), timeZone).getTime();
+})();
+
 export const countdownTargetLabel = event.time
   ? `${eventDateLong}, ${formatTime(eventStart)} ${wedding.timeZoneLabel}`
   : `the start of ${eventDateLong} (${wedding.timeZoneLabel})`;

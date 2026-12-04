@@ -15,13 +15,19 @@ interface OwlProps {
 export function Owl({ className, withLetter = true, flapping = true }: OwlProps) {
   const reduced = useReducedMotion();
   const flap = flapping && !reduced;
-  const wing = (dir: 1 | -1) =>
-    flap
+  // Each wing beats from its shoulder: raised, then a firmer down-stroke with the
+  // feathers foreshortening, and back up. `dir` 1 is the near (left-pointing)
+  // wing, -1 the far one; the pivot is in the SVG's own coordinates (view-box),
+  // so the wings stay attached to the body.
+  const wing = (dir: 1 | -1, x: number, y: number) => ({
+    style: { transformOrigin: `${x}px ${y}px`, transformBox: "view-box" as const },
+    ...(flap
       ? {
-          animate: { rotate: [0, dir * -28, 0, dir * 12, 0], scaleY: [1, 0.7, 1, 1.05, 1] },
-          transition: { duration: 0.9, repeat: Infinity, ease: "easeInOut" as const },
+          animate: { rotate: [dir * 18, dir * -26, dir * 18], scaleY: [1, 0.72, 1] },
+          transition: { duration: 0.6, times: [0, 0.45, 1], repeat: Infinity, ease: "easeInOut" as const },
         }
-      : {};
+      : {}),
+  });
   return (
     <svg viewBox="0 0 240 200" className={cn("overflow-visible", className)} aria-hidden>
       <defs>
@@ -36,7 +42,7 @@ export function Owl({ className, withLetter = true, flapping = true }: OwlProps)
         </radialGradient>
       </defs>
       {/* Far wing */}
-      <motion.g style={{ originX: "118px", originY: "92px" }} {...wing(-1)}>
+      <motion.g {...wing(-1, 118, 92)}>
         <path d="M118 92 C150 52 196 34 236 40 C214 50 206 58 200 66 C214 66 222 70 228 76 C206 80 194 84 186 92 C196 96 202 100 206 106 C180 108 150 106 124 104Z" fill="url(#owl-wing)" opacity="0.8" />
       </motion.g>
       {/* Body */}
@@ -58,7 +64,7 @@ export function Owl({ className, withLetter = true, flapping = true }: OwlProps)
       <circle cx="133.3" cy="61.6" r="0.9" fill="#fff" />
       <path d="M120 69 L123 76 L126 69Z" fill="#c59a3e" />
       {/* Near wing */}
-      <motion.g style={{ originX: "112px", originY: "88px" }} {...wing(1)}>
+      <motion.g {...wing(1, 112, 88)}>
         <path d="M112 88 C82 46 36 26 2 32 C24 42 32 52 38 60 C22 60 14 64 8 70 C30 74 44 80 52 88 C40 92 34 98 30 104 C58 108 88 104 112 100Z" fill="url(#owl-wing)" />
         <path d="M100 88 C80 66 54 52 30 48 M96 94 C74 80 50 74 30 74 M92 98 C70 94 54 94 40 98" stroke="#3b2716" strokeWidth="1.2" fill="none" opacity="0.6" />
       </motion.g>
