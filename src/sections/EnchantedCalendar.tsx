@@ -81,8 +81,9 @@ function MarkedDay({ day, label, order, drawn }: { day: number; label: string; o
         animate={drawn ? (reduced ? { opacity: 0.7 } : { opacity: [0.35, 0.85, 0.35] }) : { opacity: 0 }}
         transition={reduced ? { duration: 0.4 } : { duration: 3, delay, repeat: Infinity, ease: "easeInOut" }}
       />
-      {/* the ink ring draws itself */}
-      <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-[-16%] overflow-visible">
+      {/* the ink ring draws itself. Explicit size, not just insets: Safari doesn't stretch
+          an absolutely positioned SVG between its insets, so the ring came out small and off-centre. */}
+      <svg aria-hidden viewBox="0 0 100 100" className="absolute left-[-16%] top-[-16%] size-[132%] overflow-visible">
         <motion.path
           d={RING}
           fill="none"
